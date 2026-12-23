@@ -1,0 +1,16 @@
+# A free public demo on Render: New > Blueprint > pick this repository.
+# It keeps its invented shop in a file that is thrown away and made again each time the
+# server sleeps, so there is no database to pay for and nothing real to lose.
+services:
+  - type: web
+    name: milao-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/ready
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: MILAO_PUBLIC_DEMO
+        value: "1"
+      - key: MILAO_PROXY_HOPS
+        value: "1"

@@ -1,0 +1,45 @@
+# The demo:       docker compose up --build            then open http://localhost:8000
+# A real server:  docker compose --profile https up -d --build     (see docs/CLOUD.md)
+services:
+  app:
+    build: .
+    # Only this computer can reach it directly. Everyone else comes through https.
+    ports: ["127.0.0.1:8000:8000"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DATABASE_URL: postgresql://milao:${POSTGRES_PASSWORD:-milao}@db/milao
+      MILAO_DEMO: ${MILAO_DEMO:-1}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: milao
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-milao}
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U milao"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+
+  # Gets and renews the https certificate by itself.
+  https:
+    image: caddy:2
+    profiles: [https]
+    command: caddy reverse-proxy --from ${MILAO_DOMAIN:-localhost} --to app:8000
+    ports: ["80:80", "443:443"]
+    volumes: ["certificates:/data"]
+    depends_on: [app]
+    restart: unless-stopped
+
+volumes:
+  data:
+  certificates:

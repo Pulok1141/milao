@@ -1,0 +1,18 @@
+# Invented providers for the demo. Replace them with your own contracts:
+# fee_bps is the agreed fee in hundredths of a percent (180 = 1.80%).
+# settle_days is how long the provider may hold the money.
+
+[nodipay]
+name = "Nodi Pay"
+fee_bps = 180
+settle_days = 1
+
+[shapla]
+name = "Shapla Wallet"
+fee_bps = 150
+settle_days = 2
+
+[kodomcard]
+name = "Kodom Card"
+fee_bps = 250
+settle_days = 3

@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.env
+*.db
+*.db-shm
+*.db-wal
+# Built from frontend/ by `npm run build`
+backend/milao/static/
+*.backup
+frontend/test-results/
+frontend/playwright-report/

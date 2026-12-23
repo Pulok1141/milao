@@ -1,0 +1,45 @@
+{
+  "features": [
+    "id_exact",
+    "id_similarity",
+    "id_missing",
+    "amount_exact",
+    "amount_gap",
+    "phone_match",
+    "hours_apart",
+    "amount_crowding"
+  ],
+  "weights": [
+    -1.423463,
+    15.11251,
+    4.650665,
+    5.549614,
+    -5.503961,
+    7.301474,
+    -1.075458,
+    -1.481361
+  ],
+  "bias": -9.093568,
+  "threshold": 0.029312230751357585,
+  "meta": {
+    "training_pairs": 74620,
+    "calibration": {
+      "accepted": 94666,
+      "errors": 25,
+      "error_bound": 0.000369,
+      "target": 0.0005,
+      "confidence": 0.95,
+      "proposed": 95259
+    },
+    "stranger": [
+      0.002239,
+      0.033772,
+      0.549152,
+      0.978518,
+      0.012059,
+      0.021151,
+      0.993515,
+      3.439824
+    ]
+  }
+}
