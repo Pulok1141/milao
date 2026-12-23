@@ -1,21 +1,25 @@
-MIT License
+Copyright (c) 2026 Mahmudul Hasan Pulok. All rights reserved.
 
-Copyright (c) 2026 Mahmudul Hasan Pulok
+Milao, including its source code, design, logo, text and documentation, belongs to
+Mahmudul Hasan Pulok.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+You may read this code, and you may run an unchanged copy privately for up to 30 days
+to try it or to assess the author's work.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Without written permission from the author, you may not:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+- copy, change, publish, share, sell or host it, in whole or in part;
+- use it, or anything made from it, in a product, a service, a business, a course or
+  an assignment;
+- present it, or any part of it, as your own work;
+- remove or change the author's name or this notice.
+
+Viewing and forking inside GitHub, as GitHub's Terms of Service allow, gives no other
+right to use the code.
+
+Packages, fonts and other work by other people keep their own licences.
+
+The software is provided "as is", without warranty of any kind. The author is not
+liable for any claim, damage or loss that comes from using it.
+
+To ask for permission: mahmudulhasanpulok33@gmail.com

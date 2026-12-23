@@ -102,7 +102,7 @@ flowchart LR
 | Accounts | `backend/milao/accounts.py` | sessions, two-step codes, limits on guessing |
 | Assistant | `backend/milao/assistant/` | answers without AI; Claude's reply is checked before anyone sees it |
 | Web layer | `backend/milao/web/` | roles, security headers, logs, monitoring |
-| Pages | `frontend/src/` | React and TypeScript, no UI library, charts drawn by hand |
+| Pages | `frontend/src/` | React and TypeScript, no UI library and no chart library |
 
 The reasons behind the main choices are in [docs/DESIGN.md](docs/DESIGN.md). Security is described in [SECURITY.md](SECURITY.md). To put it online, read [docs/CLOUD.md](docs/CLOUD.md). While Milao runs, its API is documented at `/api/docs`.
 
@@ -134,4 +134,8 @@ GitHub Actions runs all of them on every change, looks for packages with known w
 
 ## Author
 
-Developed by **Mahmudul Hasan Pulok** ([mahmudulhasanpulok33@gmail.com](mailto:mahmudulhasanpulok33@gmail.com)). MIT licence.
+Developed by **Mahmudul Hasan Pulok** ([mahmudulhasanpulok33@gmail.com](mailto:mahmudulhasanpulok33@gmail.com)).
+
+## Licence
+
+Copyright © 2026 Mahmudul Hasan Pulok. **All rights reserved.** You may read the code and try it privately. You may not copy, reuse, publish or sell it, or present it as your own, without written permission. The full terms are in [LICENSE](LICENSE).

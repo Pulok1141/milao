@@ -61,7 +61,7 @@ def create_app(
         version=__version__,
         summary="Payment reconciliation that asks a person when it is not sure.",
         contact={"name": "Mahmudul Hasan Pulok"},
-        license_info={"name": "MIT"},
+        license_info={"name": "All rights reserved"},
         lifespan=lifespan,
         docs_url="/api/docs",
         openapi_url="/api/openapi.json",
