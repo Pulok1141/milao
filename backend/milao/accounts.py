@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from . import history
 from .config import Settings
 from .crypto import vault
-from .db import SessionRow, ThrottleRow, UserRow
+from .db import HistoryRow, SessionRow, ThrottleRow, UserRow
 from .say import Say
 from .security import (
     check_password,
@@ -298,9 +298,17 @@ def two_step_off(session: Session, user: UserRow, password: str) -> None:
 
 
 def people(session: Session) -> list[dict]:
-    seen = dict(
+    signed_in = dict(
         session.execute(
             select(SessionRow.user_id, func.max(SessionRow.seen_at)).group_by(SessionRow.user_id)
+        ).all()
+    )
+    # Signing out deletes the session, so the history remembers people who are not in now.
+    earlier = dict(
+        session.execute(
+            select(HistoryRow.who, func.max(HistoryRow.at))
+            .where(HistoryRow.action.in_(("signed_in", "signed_out")))
+            .group_by(HistoryRow.who)
         ).all()
     )
     return [
@@ -311,7 +319,7 @@ def people(session: Session) -> list[dict]:
             "role": u.role,
             "active": u.active,
             "two_step": bool(u.totp_secret),
-            "seen_at": seen.get(u.id),
+            "seen_at": max(filter(None, (signed_in.get(u.id), earlier.get(u.email))), default=None),
         }
         for u in session.scalars(select(UserRow).order_by(UserRow.name, UserRow.id))
     ]

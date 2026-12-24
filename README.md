@@ -4,6 +4,10 @@
 
 **Finds the money that goes missing between a shop, its payment wallets and its bank, and asks a person when it isn't sure.**
 
+**[Open the live demo](https://milao-demo.onrender.com)** · Developed by **Mahmudul Hasan Pulok**
+
+The free server sleeps when nobody is using it, so the first page can take a minute.
+
 *Milao* is Bangla for "make it match", what a shopkeeper says about the accounts at the end of the day.
 
 ![Milao's first screen: how much money does not add up, and why](docs/today.png)
@@ -44,6 +48,8 @@ The simulator plants every fault, so the right answers are known, but real custo
 
 ## Try it
 
+**Online:** [milao-demo.onrender.com](https://milao-demo.onrender.com). Everyone shares the same invented shop, and it starts fresh each time the server wakes.
+
 **Windows:** double-click `start.bat`. It needs [uv](https://docs.astral.sh/uv/) or [Python 3.11+](https://www.python.org/downloads/). Your browser opens by itself.
 
 **macOS and Linux:** `./start.sh`
@@ -69,8 +75,8 @@ The demo opens with an invented shop of 3,000 orders. Enter as **Nadia** to work
 | People | Four roles, two-step sign-in, signing out lost devices | Built |
 | Privacy | Phone numbers encrypted, hidden until asked for, and erased on request | Built |
 | History | Who did what, sealed against changes | Built |
-| Cloud | Docker, PostgreSQL, automatic https, encrypted backups to any S3-compatible store | Built; Docker is checked by GitHub Actions, not yet on a live server |
-| Live demo | A public link anyone can open | Planned; `render.yaml` is ready |
+| Cloud | Docker, PostgreSQL, automatic https, encrypted backups to any S3-compatible store | Built; the live demo runs on Docker with SQLite. PostgreSQL and backups are tested, but not yet on a live server |
+| Live demo | A public link anyone can open: [milao-demo.onrender.com](https://milao-demo.onrender.com) | Built |
 | Statement import | Reading bKash and Nagad statements as they are | Planned; files must be converted to Milao's columns today |
 | Sending money | Making refunds, contacting providers | Not planned; Milao records decisions and people carry them out |
 
@@ -119,7 +125,7 @@ npm ci && npm run check && npm test && npm run build
 npx playwright install chromium && npm run test:screens
 ```
 
-- **174 server tests**, on SQLite and on PostgreSQL. They include property-based tests (record order never changes the result; no payment is used twice) and races (six people decide the same case at once, eight copies of a webhook arrive together).
+- **175 server tests**, on SQLite and on PostgreSQL. They include property-based tests (record order never changes the result; no payment is used twice) and races (six people decide the same case at once, eight copies of a webhook arrive together).
 - **24 browser tests, each run twice**: in English, light, on a computer, and in Bangla, dark, on a phone. They press the buttons as a person would, and check every page for accessibility faults, sideways scrolling and browser errors.
 
 GitHub Actions runs all of them on every change, looks for packages with known weaknesses, and builds and starts the Docker version.

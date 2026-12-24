@@ -190,6 +190,14 @@ def test_codes_match_the_published_examples():
     assert totp_step(secret, "287082", 0, 59 + 90) is None
 
 
+def test_owners_see_when_a_person_was_last_in_even_after_they_sign_out(client, sign_in):
+    owner, analyst = sign_in("owner"), sign_in("analyst")
+    client.post("/api/sign-out", headers=analyst)
+    seen = {p["role"]: p["seen_at"] for p in client.get("/api/people", headers=owner).json()}
+    assert seen["owner"] and seen["analyst"]
+    assert seen["approver"] is None
+
+
 def test_owners_look_after_people(client, sign_in):
     owner = sign_in("owner")
     new = {"email": " Mina@Shop.test ", "name": "Mina", "role": "analyst"}
